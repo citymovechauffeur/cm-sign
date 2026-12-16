@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>CM Sign</title>
+<meta name="claude:search" content="A phone name sign for airport meet and greet pickups. The driver types the passenger's name, optional flight number and welcome line, then shows a full-screen sign with the name auto-sized to fit. Settings let you edit the company name, upload a logo, or switch branding off for a plain white board.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="CM Sign">
+<meta name="theme-color" content="#202124">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<style>
+:root{color-scheme:light;--bg:#F5F6F8;--card:#fff;--ink:#202124;--mute:#5f6368;--line:#e1e3e7;--or:#F58220;--ch:#202124}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,Helvetica,Arial,sans-serif;overflow-x:clip}
+button,input{font:inherit}
+input:focus-visible,button:focus-visible,label.sw:focus-within{outline:3px solid var(--or);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+header{background:var(--ch);color:#fff;padding:calc(14px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) 14px calc(16px + env(safe-area-inset-left));border-bottom:5px solid var(--or)}
+header>div{max-width:640px;margin:auto;display:flex;align-items:center;gap:12px}
+.mark{width:40px;height:40px;border-radius:10px;background:var(--or);display:grid;place-items:center;flex:none}
+header h1{font-size:20px;line-height:1.1;margin:0;font-weight:800}
+header p{margin:2px 0 0;font-size:13px;color:var(--or);font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ttl{flex:1}
+#gear{width:46px;height:46px;border-radius:12px;border:1px solid #3c4043;background:#2b2c2f;color:#fff;display:grid;place-items:center;cursor:pointer;flex:none}
+
+main{max-width:640px;margin:auto;padding:16px calc(16px + env(safe-area-inset-right)) 16px calc(16px + env(safe-area-inset-left))}
+.prev{border-radius:18px;overflow:hidden;box-shadow:0 8px 28px rgb(0 0 0/.12);aspect-ratio:16/9;margin-bottom:18px;cursor:pointer;border:1px solid var(--line)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;display:grid;gap:14px}
+label{font-weight:700;font-size:14px;display:grid;gap:6px}
+label small{font-weight:500;color:var(--mute)}
+input[type=text]{width:100%;font-size:18px;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);min-height:50px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.styles{display:flex;gap:10px;flex-wrap:wrap}
+.styles button{flex:1;min-height:48px;border-radius:12px;border:2px solid var(--line);cursor:pointer;font-weight:700;font-size:14px}
+.styles button[aria-pressed=true]{border-color:var(--or);box-shadow:0 0 0 2px var(--or)}
+.styles button:disabled{opacity:.35;cursor:default}
+.go{min-height:58px;border:0;border-radius:14px;background:var(--or);color:#fff;font-size:19px;font-weight:800;cursor:pointer}
+.go:active{transform:scale(.98)}
+.hint{font-size:13px;color:var(--mute);margin:0}
+.install{display:none;background:#fff4ea;border:1px solid #f9c79a;border-radius:14px;padding:12px 14px;font-size:14px;margin-bottom:16px}
+.install b{color:#b3570a}
+</style>
+</head>
+<body>
+
+<header><div>
+  <span class="mark"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14M6 17l1.5-5h9L18 17M8 12l1.5-4h5L16 12"/><circle cx="8" cy="18" r="1.5"/><circle cx="16" cy="18" r="1.5"/></svg></span>
+  <span class="ttl"><h1>Meet and greet sign</h1><p id="hco">CITY MOVE CHAUFFEUR</p></span>
+  <button id="gear" type="button" aria-label="Settings" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+</div></header>
+
+<style>
+#settings{display:none;margin-bottom:16px}
+#settings.open{display:grid}
+#settings h2{font-size:17px;margin:0}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;cursor:pointer}
+.sw span small{display:block;font-weight:500;color:var(--mute)}
+.sw input{position:absolute;opacity:0;width:1px;height:1px}
+.sw i{width:52px;height:32px;border-radius:16px;background:#c9ccd1;position:relative;flex:none;transition:background .2s}
+.sw i::after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgb(0 0 0/.3);transition:transform .2s}
+.sw input:checked+i{background:var(--or)}
+.sw input:checked+i::after{transform:translateX(20px)}
+.logo-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.logo-box{width:120px;height:64px;border-radius:12px;border:1.5px dashed var(--line);display:grid;place-items:center;background:#fff;color:var(--mute);font-size:13px;overflow:hidden;flex:none}
+.logo-box img{max-width:100%;max-height:100%;object-fit:contain}
+.btn{min-height:46px;padding:0 16px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700;cursor:pointer;display:inline-flex;align-items:center}
+.btn input{display:none}
+.dim{opacity:.4;pointer-events:none}
+.done{min-height:48px;border:0;border-radius:12px;background:var(--ch);color:#fff;font-weight:800;cursor:pointer}
+</style>
+<main>
+  <div class="install" id="install"><b>Install for full screen and offline:</b> in Safari tap the Share button, then <b>Add to Home Screen</b>. Open it from the new CM Sign icon.</div>
+
+  <section class="card" id="settings" aria-label="Settings">
+    <h2>Settings</h2>
+    <label class="sw"><span>Company branding on sign<small>Off gives a plain white board with only the name</small></span><input type="checkbox" id="brandOn"><i></i></label>
+    <div id="brandOpts" class="card" style="padding:0;border:0;gap:14px">
+      <label>Company name <small>leave empty to show the logo only</small>
+        <input type="text" id="company" placeholder="CITY MOVE CHAUFFEUR" autocapitalize="characters">
+      </label>
+      <div>
+        <label style="margin-bottom:6px">Logo <small>PNG or JPG, a transparent PNG looks best</small></label>
+        <div class="logo-row">
+          <div class="logo-box" id="logoBox">No logo</div>
+          <label class="btn">Choose logo<input type="file" id="logoFile" accept="image/*"></label>
+          <button type="button" class="btn" id="logoDel">Remove</button>
+        </div>
+      </div>
+    </div>
+    <button type="button" class="done" id="done">Done</button>
+  </section>
+
+  <div class="prev" id="prev" title="Tap to show full screen"></div>
+
+  <form id="f" class="card" autocomplete="off">
+    <label>Passenger name
+      <input type="text" id="name" placeholder="e.g. Mr James Wilson" autocapitalize="words" enterkeyhint="done">
+    </label>
+    <div class="row">
+      <label>Flight <small>optional</small>
+        <input type="text" id="flight" placeholder="BA 0178" autocapitalize="characters">
+      </label>
+      <label>Top line <small>optional</small>
+        <input type="text" id="top" placeholder="Welcome to London">
+      </label>
+    </div>
+    <div>
+      <label style="margin-bottom:6px">Sign style</label>
+      <div class="styles" id="styles"></div>
+    </div>
+    <button class="go" type="submit">Show sign full screen</button>
+    <p class="hint">Turn your phone sideways for the biggest name and turn brightness up. Long names shrink or wrap to fit. The screen stays on while the sign is showing. Tap the sign to close it.</p>
+  </form>
+</main>
+
+<style>
+.recent{max-width:640px;margin:0 auto;padding:0 calc(16px + env(safe-area-inset-right)) calc(32px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left))}
+.recent h2{font-size:16px;margin:8px 0 10px}
+.recent ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.recent li{display:flex;gap:8px}
+.recent li button{min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;text-align:left;padding:8px 14px}
+.recent li .use{flex:1;font-weight:700}
+.recent li .use span{display:block;font-weight:500;font-size:13px;color:var(--mute)}
+.recent li .del{width:48px;text-align:center;color:var(--mute)}
+.recent p{color:var(--mute);font-size:14px;margin:0}
+</style>
+<section class="recent">
+  <h2>Recent names</h2>
+  <ul id="list"></ul>
+  <p id="none">Names you show appear here, saved only on this phone.</p>
+</section>
+
+<style>
+.sign{display:grid;grid-template-rows:auto 1fr auto;container-type:size;height:100%}
+.sign .bar{display:flex;align-items:center;justify-content:space-between;gap:2cqw;padding:2.4cqh 4cqw;min-height:0}
+.sign .brand{font-weight:800;font-size:max(11px,4.6cqh);letter-spacing:.02em;display:flex;align-items:center;gap:1.6cqw;white-space:nowrap;color:#F58220;overflow:hidden}
+.sign .brand .co{overflow:hidden;text-overflow:ellipsis}
+.sign .brand img{height:max(18px,8cqh);max-width:30cqw;object-fit:contain;background:#fff;border-radius:1cqh;padding:.6cqh 1cqh;flex:none}
+.sign .tl{font-weight:600;font-size:max(10px,3.8cqh);opacity:.85;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sign .box{display:grid;place-items:center;padding:0 4cqw;overflow:hidden}
+.sign .nm{font-weight:800;line-height:1.04;text-align:center;overflow-wrap:normal;word-break:keep-all;letter-spacing:-.01em;text-wrap:balance}
+.sign .foot{display:flex;justify-content:center;gap:3cqw;padding:2.4cqh 4cqw;font-weight:700;font-size:max(11px,5cqh)}
+.sign .foot:empty{padding:1.2cqh}
+.s-white{background:#fff;color:#202124}.s-white .bar{background:#202124;color:#fff}.s-white .foot{background:#F58220;color:#fff}
+.s-dark{background:#202124;color:#fff}.s-dark .bar{border-bottom:.8cqh solid #F58220}.s-dark .foot{color:#F58220}
+.s-orange{background:#F58220;color:#fff}.s-orange .bar{background:#202124}.s-orange .foot{background:#fff;color:#202124}
+.s-plain{background:#fff;color:#111}.s-plain .bar{padding:3cqh 4cqw 0;justify-content:center}.s-plain .tl{text-align:center;color:#444}.s-plain .foot{color:#444;font-weight:600}
+#full{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;z-index:50;display:none;cursor:pointer;background:#fff}
+#full.on{display:block}
+#full .sign{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+html.big,html.big body{overflow:hidden;height:100%}
+#close{position:fixed;right:calc(10px + env(safe-area-inset-right));bottom:calc(10px + env(safe-area-inset-bottom));z-index:51;display:none;min-height:44px;padding:0 14px;border-radius:22px;border:0;background:rgb(0 0 0/.25);color:#fff;font-weight:700;font-size:13px;cursor:pointer;opacity:.6}
+#full.on + #close{display:block}
+</style>
+<div id="full" role="dialog" aria-label="Name sign"></div>
+<button id="close" type="button">Close</button>
+<video id="awake" src="awake.mp4" muted playsinline loop preload="auto" aria-hidden="true" style="position:fixed;left:0;top:0;width:2px;height:2px;opacity:.01;pointer-events:none;z-index:-1"></video>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const STY=[['white','White'],['dark','Charcoal'],['orange','Orange']];
+const KEY='cmc-sign-v1',LKEY='cmc-sign-logo';
+let st={style:'white',recent:[],brandOn:true,company:'CITY MOVE CHAUFFEUR'};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s)st={...st,...s}}catch(e){}
+let logo='';try{logo=localStorage.getItem(LKEY)||''}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const val=()=>({name:$('name').value.trim(),flight:$('flight').value.trim().toUpperCase(),top:$('top').value.trim()});
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+if(!standalone&&/iPhone|iPad|iPod/.test(navigator.userAgent))$('install').style.display='block';
+
+function signHTML(v){
+  const name=`<div class="box"><div class="nm">${esc(v.name||'Passenger name')}</div></div>`;
+  const foot=`<div class="foot">${v.flight?`<span>Flight ${esc(v.flight)}</span>`:''}</div>`;
+  if(!st.brandOn) return `<div class="sign s-plain"><div class="bar">${v.top?`<span class="tl">${esc(v.top)}</span>`:''}</div>${name}${foot}</div>`;
+  const co=st.company.trim();
+  const brand=`${logo?`<img src="${logo}" alt="">`:''}${co?`<span class="co">${esc(co)}</span>`:''}`;
+  return `<div class="sign s-${st.style}"><div class="bar"><span class="brand">${brand}</span><span class="tl">${esc(v.top)}</span></div>${name}${foot}</div>`;
+}
+
+/* Finds the biggest text size where the name fits the board: up to 3 lines, never cut off */
+function fit(sign){
+  if(!sign)return;
+  const box=sign.querySelector('.box'),nm=sign.querySelector('.nm');
+  const W=box.clientWidth*0.94,H=box.clientHeight*0.92;
+  if(W<=0||H<=0)return;
+  const words=nm.textContent.trim().split(/\s+/).length;
+  const maxLines=Math.min(3,words);
+  let lo=6,hi=Math.max(24,H);
+  for(let i=0;i<20;i++){
+    const m=(lo+hi)/2;nm.style.fontSize=m+'px';
+    const lines=Math.round(nm.scrollHeight/(m*1.04));
+    (nm.scrollWidth<=W+0.5&&nm.scrollHeight<=H&&lines<=maxLines)?lo=m:hi=m;
+  }
+  nm.style.fontSize=lo+'px';
+}
+
+function render(){
+  const v=val();
+  $('prev').innerHTML=signHTML(v);fit($('prev').firstElementChild);
+  if($('full').classList.contains('on')){$('full').innerHTML=signHTML(v);fit($('full').firstElementChild)}
+  $('styles').innerHTML=STY.map(([k,l])=>`<button type="button" data-s="${k}" ${st.brandOn?'':'disabled'} aria-pressed="${st.brandOn&&k===st.style}" style="${k==='white'?'background:#fff;color:#202124':k==='dark'?'background:#202124;color:#fff':'background:#F58220;color:#fff'}">${l}</button>`).join('');
+  $('list').innerHTML=st.recent.map((r,i)=>`<li><button type="button" class="use" data-i="${i}">${esc(r.name)}${r.flight||r.top?`<span>${esc([r.flight&&'Flight '+r.flight,r.top].filter(Boolean).join(' · '))}</span>`:''}</button><button type="button" class="del" data-d="${i}" aria-label="Remove ${esc(r.name)}">✕</button></li>`).join('');
+  $('none').style.display=st.recent.length?'none':'block';
+  $('hco').textContent=st.brandOn?(st.company.trim()||'Your logo'):'Plain white board';
+  $('brandOn').checked=st.brandOn;
+  $('brandOpts').classList.toggle('dim',!st.brandOn);
+  $('logoBox').innerHTML=logo?`<img src="${logo}" alt="Company logo">`:'No logo';
+  $('logoDel').style.display=logo?'':'none';
+}
+
+/* Settings */
+$('company').value=st.company;
+$('gear').addEventListener('click',()=>{const o=$('settings').classList.toggle('open');$('gear').setAttribute('aria-expanded',o)});
+$('done').addEventListener('click',()=>{$('settings').classList.remove('open');$('gear').setAttribute('aria-expanded','false')});
+$('brandOn').addEventListener('change',e=>{st.brandOn=e.target.checked;save();render()});
+$('company').addEventListener('input',e=>{st.company=e.target.value;save();render()});
+$('logoDel').addEventListener('click',()=>{logo='';try{localStorage.removeItem(LKEY)}catch(e){}render()});
+$('logoFile').addEventListener('change',e=>{
+  const file=e.target.files[0];if(!file)return;
+  const url=URL.createObjectURL(file),img=new Image();
+  img.onload=()=>{
+    const k=Math.min(1,600/img.width,300/img.height);
+    const c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);
+    c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+    logo=c.toDataURL('image/png');URL.revokeObjectURL(url);
+    try{localStorage.setItem(LKEY,logo)}catch(err){}
+    e.target.value='';render();
+  };
+  img.onerror=()=>{URL.revokeObjectURL(url)};
+  img.src=url;
+});
+
+let lock=null;
+const vid=$('awake');
+async function keepAwake(){
+  try{lock=await navigator.wakeLock?.request('screen')}catch(e){lock=null}
+  try{vid.muted=true;await vid.play()}catch(e){}
+}
+function letSleep(){
+  try{lock?.release()}catch(e){}lock=null;
+  try{vid.pause()}catch(e){}
+}
+async function show(){
+  const v=val();
+  if(!v.name){$('name').focus();return}
+  st.recent=[v,...st.recent.filter(r=>r.name.toLowerCase()!==v.name.toLowerCase())].slice(0,12);save();
+  $('full').classList.add('on');document.documentElement.classList.add('big');document.activeElement.blur();
+  scrollTo(0,0);render();
+  keepAwake();
+  const de=document.documentElement;
+  try{await (de.requestFullscreen?de.requestFullscreen({navigationUI:'hide'}):de.webkitRequestFullscreen?.())}catch(e){}
+  setTimeout(()=>fit($('full').firstElementChild),250);
+}
+function hide(){
+  $('full').classList.remove('on');document.documentElement.classList.remove('big');$('full').innerHTML='';
+  try{if(document.fullscreenElement)document.exitFullscreen();else if(document.webkitFullscreenElement)document.webkitExitFullscreen()}catch(e){}
+  letSleep();
+}
+
+$('f').addEventListener('submit',e=>{e.preventDefault();show()});
+$('prev').addEventListener('click',show);
+$('full').addEventListener('click',hide);
+$('close').addEventListener('click',hide);
+['name','flight','top'].forEach(id=>$(id).addEventListener('input',render));
+$('styles').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b&&!b.disabled){st.style=b.dataset.s;save();render()}});
+$('list').addEventListener('click',e=>{
+  const u=e.target.closest('[data-i]'),d=e.target.closest('[data-d]');
+  if(u){const r=st.recent[+u.dataset.i];$('name').value=r.name;$('flight').value=r.flight||'';$('top').value=r.top||'';render();scrollTo({top:0,behavior:'smooth'})}
+  if(d){st.recent.splice(+d.dataset.d,1);save();render()}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')hide()});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&$('full').classList.contains('on'))keepAwake()});
+const ro=new ResizeObserver(()=>{fit($('prev').firstElementChild);fit($('full').firstElementChild)});
+ro.observe(document.body);
+render();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
